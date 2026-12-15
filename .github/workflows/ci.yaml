@@ -31,11 +31,20 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
+      packages: write
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
+
+      - name: Configure npm for GitHub Packages
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@htw-dd-ikuo'
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
@@ -61,7 +70,7 @@ jobs:
             echo "should_publish=true" >> $GITHUB_OUTPUT
           fi
 
-      - name: Publish to npm
+      - name: Publish to GitHub Packages
         if: steps.check_version.outputs.should_publish == 'true'
         run: nix develop --command npm run publish
 

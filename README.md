@@ -12,7 +12,14 @@ A TypeScript Angular client for the omlox Hub API with Bearer authentication sup
 ## Installation
 
 ```bash
-npm install @kodira/omlox-client-typescript-angular
+npm install @htw-dd-ikuo/omlox-client-typescript-angular
+```
+
+The package is hosted on GitHub Packages. npm requires a classic personal access token with `read:packages` permission to install GitHub Packages, even when the package is public. Configure the registry and pass the token through `NODE_AUTH_TOKEN`:
+
+```ini
+@htw-dd-ikuo:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
 ## Usage
@@ -21,7 +28,7 @@ npm install @kodira/omlox-client-typescript-angular
 
 ```typescript
 import { bootstrapApplication } from '@angular/platform-browser'
-import { provideOmloxClient } from '@kodira/omlox-client-typescript-angular'
+import { provideOmloxClient } from '@htw-dd-ikuo/omlox-client-typescript-angular'
 import { AppComponent } from './app/app.component'
 
 bootstrapApplication(AppComponent, {
@@ -36,7 +43,7 @@ bootstrapApplication(AppComponent, {
 ### 1. Alternative: Import the module (legacy)
 
 ```typescript
-import { OmloxClientModule } from '@kodira/omlox-client-typescript-angular'
+import { OmloxClientModule } from '@htw-dd-ikuo/omlox-client-typescript-angular'
 
 @NgModule({
     imports: [
@@ -53,7 +60,7 @@ export class AppModule {}
 ```typescript
 import { Injectable, inject } from '@angular/core'
 import { Observable } from 'rxjs'
-import { OmloxTrackablesService, OmloxBaseService, Trackable } from '@kodira/omlox-client-typescript-angular'
+import { OmloxTrackablesService, OmloxBaseService, Trackable } from '@htw-dd-ikuo/omlox-client-typescript-angular'
 
 @Injectable()
 export class YourService {
@@ -93,6 +100,6 @@ The token will be automatically included in all subsequent API requests.
 All omlox data models are fully typed:
 
 ```typescript
-import { Trackable, Fence, Zone, Location, TrackableMotion } from '@kodira/omlox-client-typescript-angular'
+import { Trackable, Fence, Zone, Location, TrackableMotion } from '@htw-dd-ikuo/omlox-client-typescript-angular'
 ```
 

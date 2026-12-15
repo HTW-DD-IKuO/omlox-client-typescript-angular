@@ -1,10 +1,10 @@
 {
-    "name": "@kodira/omlox-client-typescript-angular",
-    "version": "0.2.4",
+    "name": "@htw-dd-ikuo/omlox-client-typescript-angular",
+    "version": "0.2.5",
     "description": "TypeScript Angular client for the OMLOX Hub API 2.0",
     "publishConfig": {
         "access": "public",
-        "registry": "https://registry.npmjs.org/"
+        "registry": "https://npm.pkg.github.com/"
     },
     "main": "index.js",
     "types": "index.d.ts",
@@ -34,16 +34,16 @@
     "sideEffects": false,
     "scripts": {
         "build": "ng build",
-        "publish": "rm -rf dist/* && npm run build && cd dist && npm publish --registry https://registry.npmjs.org/",
+        "publish": "rm -rf dist/* && npm run build && cd dist && npm publish --registry https://npm.pkg.github.com/",
         "link": "rm -r dist/* && npm run build && cd dist && npm link",
         "format": "prettier -w ."
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/kodira/omlox-client-typescript-angular.git"
+        "url": "git+https://github.com/HTW-DD-IKuO/omlox-client-typescript-angular.git"
     },
     "bugs": {
-        "url": "https://github.com/kodira/omlox-client-typescript-angular/issues"
+        "url": "https://github.com/HTW-DD-IKuO/omlox-client-typescript-angular/issues"
     },
-    "homepage": "https://github.com/kodira/omlox-client-typescript-angular#readme"
+    "homepage": "https://github.com/HTW-DD-IKuO/omlox-client-typescript-angular#readme"
 }
